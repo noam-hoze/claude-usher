@@ -126,6 +126,7 @@ chrome.tabGroups.onUpdated.addListener((g) => pullGroup(g.id)); // title often s
 chrome.tabGroups.onRemoved.addListener((g) => setAssigned(g.id, null));
 chrome.tabs.onUpdated.addListener((id, info, tab) => {
   if ("groupId" in info) pullGroup(info.groupId);
+  if (info.status) refreshBadges(); // Chrome clears a tab's badge when it navigates
   const signal = info.url && SIGNAL.exec(info.url);
   if (signal) onSignal(tab, Number(signal[1]));
 });
