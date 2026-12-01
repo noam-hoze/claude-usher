@@ -1,16 +1,16 @@
-# Claude Anchor
+# Claude Usher
 
-A Chrome extension that decides which Chrome window Claude in Chrome works in.
+A Chrome extension that lets you tell each Claude in Chrome chat which Chrome window to
+work in.
 
 ## What it does
 
-- **Default window.** Click the extension's icon in a window. Claude's tab groups are
-  moved to that window from then on. The icon shows ⚓ there.
-- **Numbered windows.** Every Chrome window gets a number, shown on the icon. Tell a chat
-  "use window 2" and that chat's tab group moves to window 2 and stays there. Other chats
-  can use other windows.
+Every Chrome window gets a number, shown on the extension's icon. Tell a chat "use
+window 2" and that chat's tab group moves to window 2 and stays there. Other chats can
+use other windows.
 
-A chat with no number goes to the default window. With no default set, nothing moves.
+A chat you give no number to is left alone: its tabs stay wherever Claude in Chrome put
+them.
 
 ## Install
 
@@ -24,8 +24,8 @@ in it. Add this to your Claude instructions (for Claude Code, in `CLAUDE.md`):
 
 ```
 When I tell you to use a numbered Chrome window (e.g. "use window 2"), first open
-https://noam-hoze.github.io/claude-browser-anchor/#window=2 (with my number) in a tab of
-your Claude in Chrome tab group. The Claude Anchor extension then moves your tab group to
+https://noam-hoze.github.io/claude-usher/#window=2 (with my number) in a tab of
+your Claude in Chrome tab group. The Claude Usher extension then moves your tab group to
 that window and changes the address to #in-window=2. If it shows #no-window=2 or
 #move-failed=2 instead, tell me.
 ```
@@ -38,7 +38,7 @@ Window numbers are reassigned when Chrome restarts.
 
 Claude in Chrome (checked in version 1.0.109) has no way to choose the window. It always
 starts a chat's tab group as a background New Tab in the Chrome window you used last, and
-it accepts no setting or message that would change that. Claude Anchor can therefore only
+it accepts no setting or message that would change that. Claude Usher can therefore only
 move the group after it has appeared.
 
 **Workaround.** Click in the window you want before starting the chat. The group is

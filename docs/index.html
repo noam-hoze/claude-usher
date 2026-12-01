@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Anchor</title>
+<title>Claude Usher</title>
 <style>
   :root { color-scheme: light dark; --accent: #d97757; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center;
@@ -17,17 +17,17 @@
 </head>
 <body>
 <main>
-  <h1>⚓ Claude Anchor</h1>
+  <h1>Claude Usher</h1>
   <p id="status"></p>
   <p id="detail"></p>
 </main>
 <script>
-  // The Claude Anchor extension watches for this page's address ending in #window=N,
+  // The Claude Usher extension watches for this page's address ending in #window=N,
   // moves the tab's group to window N, then rewrites the address with the result.
   const messages = {
     "in-window": (n) => [`This chat's tabs are in window ${n}.`, "They will stay there."],
     "no-window": (n) => [`There is no window ${n}.`,
-      "Each Chrome window's number is shown on the Claude Anchor icon."],
+      "Each Chrome window's number is shown on the Claude Usher icon."],
     "not-in-a-group": () => ["This tab isn't in a tab group.",
       "Only a tab inside a chat's tab group can be sent to a window."],
     "move-failed": (n) => [`Couldn't move this chat to window ${n}.`,
@@ -42,7 +42,7 @@
     if (key === "window" && n) {
       text = [`Moving this chat to window ${n}…`, ""];
       timer = setTimeout(() => set("Nothing happened.",
-        "Claude Anchor doesn't seem to be installed in this browser."), 3000);
+        "Claude Usher doesn't seem to be installed in this browser."), 3000);
     } else if (messages[key]) {
       text = messages[key](n);
     } else {

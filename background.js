@@ -1,29 +1,16 @@
-// Claude Anchor
-// - Click the icon in a window -> Claude's tab groups live there by default (the anchor).
-// - Every window gets a number, shown on the icon. A chat can send its own tab group to
-//   window N by opening SIGNAL_BASE#window=N in one of its tabs.
-
-// Claude in Chrome titles its group "<status emoji> <name>", where the name is "Claude"
-// or the session's title (e.g. "✅ Claude", "⌛ Set the redesign..."). The status emoji
-// is the only part that is always Claude's, so match on it, or on a bare "Claude".
-// The three emojis are the ones Claude in Chrome 1.0.109 uses: working, needs you, done.
-const CLAUDE_GROUP = /^(?:(?:⌛|🔔|✅)\s*\S|claude$)/iu;
+// Claude Usher
+// Every Chrome window gets a number, shown on the extension's icon. A Claude in Chrome
+// chat sends its own tab group to window N by opening SIGNAL_BASE#window=N in one of its
+// tabs. A chat that names no window is left wherever Claude in Chrome put it.
 
 // Claude can only open https:// addresses, so the "go to window N" message is a page
 // address. The part after # never leaves the browser.
-const SIGNAL_BASE = "https://noam-hoze.github.io/claude-browser-anchor/";
-const SIGNAL = /^https:\/\/noam-hoze\.github\.io\/claude-browser-anchor\/?#window=(\d+)$/;
+const SIGNAL_BASE = "https://noam-hoze.github.io/claude-usher/";
+const SIGNAL = /^https:\/\/noam-hoze\.github\.io\/claude-usher\/?#window=(\d+)$/;
 
 // Event handlers overlap; run storage read-modify-writes one at a time.
 let queue = Promise.resolve();
 const serial = (fn) => (queue = queue.then(fn, fn));
-
-async function getAnchor() {
-  const { anchor } = await chrome.storage.local.get("anchor");
-  if (anchor == null) return null;
-  try { await chrome.windows.get(anchor); return anchor; }
-  catch { await chrome.storage.local.remove("anchor"); return null; } // window closed
-}
 
 // { windowId: number } for every open normal window. A window keeps its number until it
 // closes; a new window takes the lowest free one. Window IDs don't survive a Chrome
@@ -58,45 +45,34 @@ function setAssigned(groupId, windowId) {
 }
 
 async function refreshBadges() {
-  const anchor = await getAnchor();
   const numbers = await getNumbers();
   for (const tab of await chrome.tabs.query({})) {
     const n = numbers[tab.windowId];
     if (n == null) continue; // popup / app window
-    const on = tab.windowId === anchor;
-    chrome.action.setBadgeText({ tabId: tab.id, text: (on ? "⚓" : "") + n });
-    chrome.action.setTitle({ tabId: tab.id,
-      title: `Claude Anchor: window ${n}. ` +
-        (on ? "Claude works in THIS window by default" : "Click to make this Claude's default window") });
+    chrome.action.setBadgeText({ tabId: tab.id, text: String(n) });
+    chrome.action.setTitle({ tabId: tab.id, title: `Claude Usher: this is window ${n}` });
   }
   chrome.action.setBadgeBackgroundColor({ color: "#d97757" });
 }
 
-// Where a group belongs: the window its chat asked for, else the anchor if it is Claude's.
-async function targetFor(group) {
-  const { assigned = {} } = await chrome.storage.session.get("assigned");
-  const win = assigned[group.id];
-  if (win != null) {
-    try { await chrome.windows.get(win); return win; }
-    catch { await setAssigned(group.id, null); } // that window closed
-  }
-  return CLAUDE_GROUP.test((group.title || "").trim()) ? getAnchor() : null;
-}
-
+// Keep a group in the window its chat asked for. Groups no chat has placed are not touched.
 async function pullGroup(groupId) {
   if (groupId == null || groupId < 0) return;
+  const { assigned = {} } = await chrome.storage.session.get("assigned");
+  const target = assigned[groupId];
+  if (target == null) return;
   let group;
   try { group = await chrome.tabGroups.get(groupId); } catch { return; }
-  const target = await targetFor(group);
-  if (target == null || group.windowId === target) return;
+  if (group.windowId === target) return;
+  try {
+    await chrome.windows.get(target);
+  } catch {
+    return setAssigned(groupId, null); // that window closed
+  }
   try {
     await chrome.tabGroups.move(groupId, { windowId: target, index: -1 }); // tab IDs are kept
     refreshBadges();
-  } catch (e) { console.warn("Claude Anchor: move failed", e); }
-}
-
-async function pullAll() {
-  for (const g of await chrome.tabGroups.query({})) await pullGroup(g.id);
+  } catch (e) { console.warn("Claude Usher: move failed", e); }
 }
 
 // A tab opened SIGNAL_BASE#window=N: send its group to window N and keep it there.
@@ -116,14 +92,8 @@ async function onSignal(tab, n) {
   chrome.tabs.update(tab.id, { url: `${SIGNAL_BASE}#${status}=${n}` }).catch(() => {});
 }
 
-chrome.action.onClicked.addListener(async (tab) => {
-  await chrome.storage.local.set({ anchor: tab.windowId });
-  await refreshBadges();
-  await pullAll();
-});
-
 chrome.tabGroups.onCreated.addListener((g) => pullGroup(g.id));
-chrome.tabGroups.onUpdated.addListener((g) => pullGroup(g.id)); // title often set after create
+chrome.tabGroups.onUpdated.addListener((g) => pullGroup(g.id));
 chrome.tabGroups.onRemoved.addListener((g) => setAssigned(g.id, null));
 chrome.tabs.onUpdated.addListener((id, info, tab) => {
   if ("groupId" in info) pullGroup(info.groupId);
@@ -131,7 +101,7 @@ chrome.tabs.onUpdated.addListener((id, info, tab) => {
   const signal = info.url && SIGNAL.exec(info.url);
   if (signal) onSignal(tab, Number(signal[1]));
 });
-chrome.tabs.onCreated.addListener((tab) => { pullGroup(tab.groupId); refreshBadges(); });
+chrome.tabs.onCreated.addListener(refreshBadges);
 chrome.tabs.onAttached.addListener(refreshBadges);
 chrome.windows.onCreated.addListener(refreshBadges);
 chrome.windows.onRemoved.addListener(refreshBadges);
