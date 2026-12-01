@@ -3,37 +3,43 @@
 A Chrome extension that lets you tell each Claude in Chrome chat which Chrome window to
 work in.
 
-## What it does
-
-Every Chrome window gets a number, shown on the extension's icon. Tell a chat "use
-window 2" and that chat's tab group moves to window 2 and stays there. Other chats can
-use other windows.
-
-A chat you give no number to is left alone: its tabs stay wherever Claude in Chrome put
-them.
+Every Chrome window gets a number, shown on the extension's icon. Say "use window 2" in
+a chat and that chat's tab group moves to window 2 and stays there. Another chat can use
+window 3. A chat you give no number to is left wherever Claude in Chrome opened it.
 
 ## Install
 
-1. Open `chrome://extensions` and turn on Developer mode.
-2. Click "Load unpacked" and choose this folder.
+**1. Add the extension to Chrome.** Open `chrome://extensions`, turn on Developer mode,
+click "Load unpacked" and choose the `extension` folder of this repo. A welcome page
+opens with the next step; clicking the extension's icon opens it again.
 
-## Teaching Claude the window numbers
+**2. Teach Claude, once.**
 
-Claude can't talk to the extension directly, so it opens a page address with the number
-in it. Add this to your Claude instructions (for Claude Code, in `CLAUDE.md`):
+- Claude Code: run these two commands in a session.
 
-```
-When I tell you to use a numbered Chrome window (e.g. "use window 2"), first open
-https://claude.ai/new#window=2 (with my number) in a tab of your Claude in Chrome tab
-group. The Claude Usher extension then moves your tab group to
-that window and changes the address to #in-window=2. If it shows #no-window=2 or
-#move-failed=2 instead, tell me.
-```
+  ```
+  /plugin marketplace add noam-hoze/claude-usher
+  /plugin install usher@claude-usher
+  ```
 
-The tab ends up on a blank new chat at claude.ai. The part of the address after `#`
-never leaves the browser, so claude.ai doesn't see the number.
+- Any other Claude chat: paste the instruction from the welcome page into the chat, or
+  into your personal instructions to make it permanent.
 
-Window numbers are reassigned when Chrome restarts.
+**3. Use it.** Say "use window 2" in a chat.
+
+## How it works
+
+Claude can't talk to the extension directly. The only thing a chat can do that the
+extension can see is open a web address, so the chat opens
+`https://claude.ai/new#window=2` in one of its tabs. The extension sees that address,
+moves the tab's group to window 2, and rewrites the end of the address to `#in-window=2`
+(or `#no-window=2`, `#move-failed=2`) so the chat can read the result. The part after
+`#` never leaves the browser.
+
+One chat works in one window: Chrome keeps a tab group in a single window, and Claude in
+Chrome only lets a chat use tabs in its own group. Separate windows take separate chats.
+
+Window numbers are handed out again when Chrome restarts.
 
 ## Known limitation: the group appears in the wrong window first
 
@@ -48,3 +54,12 @@ created there and nothing has to move.
 **Proper fix: a feature request to Anthropic (to do).** Claude in Chrome should let the
 chat or the user choose the target window when the tab group is created. That request
 has not been filed yet. Once it exists, the `#window=N` page address is no longer needed.
+
+## Repo layout
+
+- `extension/` is the Chrome extension.
+- `plugin/` is the Claude Code plugin that holds the skill.
+
+## License
+
+MIT. Claude Usher is an independent project and is not affiliated with Anthropic.

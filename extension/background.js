@@ -2,6 +2,7 @@
 // Every Chrome window gets a number, shown on the extension's icon. A Claude in Chrome
 // chat sends its own tab group to window N by opening SIGNAL_BASE#window=N in one of its
 // tabs. A chat that names no window is left wherever Claude in Chrome put it.
+// Clicking the icon opens the welcome page.
 
 // Claude can only open https:// addresses, so the "go to window N" message is a page
 // address. claude.ai is used because every Claude user can load it; the part after #
@@ -93,6 +94,10 @@ async function onSignal(tab, n) {
   chrome.tabs.update(tab.id, { url: `${SIGNAL_BASE}#${status}=${n}` }).catch(() => {});
 }
 
+// The welcome page explains the numbers and how to teach Claude to use them.
+const openWelcome = () => chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
+
+chrome.action.onClicked.addListener(openWelcome);
 chrome.tabGroups.onCreated.addListener((g) => pullGroup(g.id));
 chrome.tabGroups.onUpdated.addListener((g) => pullGroup(g.id));
 chrome.tabGroups.onRemoved.addListener((g) => setAssigned(g.id, null));
@@ -107,4 +112,7 @@ chrome.tabs.onAttached.addListener(refreshBadges);
 chrome.windows.onCreated.addListener(refreshBadges);
 chrome.windows.onRemoved.addListener(refreshBadges);
 chrome.runtime.onStartup.addListener(refreshBadges);
-chrome.runtime.onInstalled.addListener(refreshBadges);
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  refreshBadges();
+  if (reason === "install") openWelcome();
+});

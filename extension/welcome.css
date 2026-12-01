@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --accent: #d97757;
+  --text: light-dark(#1f1e1d, #f0eee6);
+  --muted: light-dark(#6b6a65, #a3a094);
+  --page: light-dark(#faf9f5, #1f1e1d);
+  --card: light-dark(#ffffff, #2b2a27);
+  --line: light-dark(#e6e3d8, #3d3b36);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+header { display: flex; align-items: center; gap: .75rem; font-weight: 600; color: var(--muted); }
+header img { border-radius: 9px; }
+h1 { font-size: 2.5rem; line-height: 1.15; letter-spacing: -.02em; margin: 2.5rem 0 .75rem; }
+h1 b { color: var(--accent); }
+.lede { font-size: 1.125rem; color: var(--muted); margin: 0; }
+h2 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+     margin: 3rem 0 1rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 1.25rem 1.25rem 1rem; margin-bottom: 1rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+section p { margin: 0 0 .9rem; color: var(--muted); }
+q { color: var(--text); }
+.copy { display: flex; align-items: flex-start; gap: .75rem; background: var(--page);
+        border: 1px solid var(--line); border-radius: 10px; padding: .6rem .6rem .6rem .85rem;
+        margin-bottom: .5rem; }
+code { flex: 1; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+       overflow-wrap: anywhere; padding-top: .2rem; }
+button { flex: none; min-width: 4.5rem; font: inherit; font-size: .85rem; font-weight: 600;
+         color: #fff; background: var(--accent); border: 0; border-radius: 7px;
+         padding: .35rem .75rem; cursor: pointer; }
+button:hover { filter: brightness(1.07); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+li { margin-bottom: .35rem; }

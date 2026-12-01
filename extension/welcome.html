@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Usher</title>
+<link rel="icon" href="icons/icon-32.png">
+<link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon-128.png" alt="" width="40" height="40">
+    <span>Claude Usher</span>
+  </header>
+
+  <h1 id="window">Your Chrome windows are numbered</h1>
+  <p class="lede">Every Chrome window shows its number on the Claude Usher icon. Tell a
+    Claude chat which window to work in, and its tabs move there and stay there.</p>
+
+  <h2>Teach Claude, once</h2>
+
+  <section>
+    <h3>Claude Code</h3>
+    <p>Install the skill by running these two commands in Claude Code. After that, say
+      <q>use window 2</q> in any session.</p>
+    <div class="copy"><code id="cmd1">/plugin marketplace add noam-hoze/claude-usher</code>
+      <button data-copy="cmd1">Copy</button></div>
+    <div class="copy"><code id="cmd2">/plugin install usher@claude-usher</code>
+      <button data-copy="cmd2">Copy</button></div>
+  </section>
+
+  <section>
+    <h3>Any other Claude chat</h3>
+    <p>Paste this into the chat. To make it permanent, paste it into your personal
+      instructions in Claude's settings.</p>
+    <div class="copy"><code id="note">When I tell you to use a numbered Chrome window (for example "use window 2"), open https://claude.ai/new#window=2, with my number, in a tab of your Claude in Chrome tab group. The Claude Usher extension then moves your tab group to that window and changes the end of the address to #in-window=2. If it ends in #no-window or #move-failed, or doesn't change, tell me.</code>
+      <button data-copy="note">Copy</button></div>
+  </section>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>One chat works in one window. Use separate chats for separate windows.</li>
+    <li>A chat you give no number to stays wherever Claude in Chrome opened it.</li>
+    <li>The tabs appear in the window you used last for a moment before they move.</li>
+    <li>Numbers are handed out again when Chrome restarts.</li>
+  </ul>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>

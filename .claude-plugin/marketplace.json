@@ -1,0 +1,12 @@
+{
+  "name": "claude-usher",
+  "description": "Teaches Claude Code to use the Claude Usher Chrome extension.",
+  "owner": { "name": "Noam Hoze" },
+  "plugins": [
+    {
+      "name": "usher",
+      "source": "./plugin",
+      "description": "Send a chat's Claude in Chrome tabs to a numbered Chrome window."
+    }
+  ]
+}
