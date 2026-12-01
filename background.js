@@ -4,9 +4,10 @@
 // tabs. A chat that names no window is left wherever Claude in Chrome put it.
 
 // Claude can only open https:// addresses, so the "go to window N" message is a page
-// address. The part after # never leaves the browser.
-const SIGNAL_BASE = "https://noam-hoze.github.io/claude-usher/";
-const SIGNAL = /^https:\/\/noam-hoze\.github\.io\/claude-usher\/?#window=(\d+)$/;
+// address. claude.ai is used because every Claude user can load it; the part after #
+// never leaves the browser. (claude.ai/ redirects to claude.ai/new and keeps the #.)
+const SIGNAL_BASE = "https://claude.ai/new";
+const SIGNAL = /^https:\/\/claude\.ai\/(?:new)?#window=(\d+)$/;
 
 // Event handlers overlap; run storage read-modify-writes one at a time.
 let queue = Promise.resolve();
@@ -76,7 +77,7 @@ async function pullGroup(groupId) {
 }
 
 // A tab opened SIGNAL_BASE#window=N: send its group to window N and keep it there.
-// The answer is written back into the address so the chat (and the page) can read it.
+// The answer is written back into the address so the chat can read it.
 async function onSignal(tab, n) {
   const numbers = await getNumbers();
   const win = Object.keys(numbers).find((id) => numbers[id] === n);

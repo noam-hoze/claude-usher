@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Usher",
-  "version": "2.0",
+  "version": "2.1",
   "description": "Numbers your Chrome windows so you can tell each Claude in Chrome chat which window to work in.",
   "permissions": ["tabs", "tabGroups", "storage"],
   "background": { "service_worker": "background.js" },

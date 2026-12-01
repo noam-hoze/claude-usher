@@ -24,13 +24,14 @@ in it. Add this to your Claude instructions (for Claude Code, in `CLAUDE.md`):
 
 ```
 When I tell you to use a numbered Chrome window (e.g. "use window 2"), first open
-https://noam-hoze.github.io/claude-usher/#window=2 (with my number) in a tab of
-your Claude in Chrome tab group. The Claude Usher extension then moves your tab group to
+https://claude.ai/new#window=2 (with my number) in a tab of your Claude in Chrome tab
+group. The Claude Usher extension then moves your tab group to
 that window and changes the address to #in-window=2. If it shows #no-window=2 or
 #move-failed=2 instead, tell me.
 ```
 
-The part of the address after `#` never leaves the browser.
+The tab ends up on a blank new chat at claude.ai. The part of the address after `#`
+never leaves the browser, so claude.ai doesn't see the number.
 
 Window numbers are reassigned when Chrome restarts.
 
