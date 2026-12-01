@@ -47,40 +47,6 @@ function getNumbers() {
   });
 }
 
-// Claude in Chrome starts a chat's group the same way every time: it opens a background
-// New Tab in the last-focused window and groups it straight away. Spotting that lets us
-// move the group at once, before it has a status emoji in its title.
-const FRESH_MS = 3000;
-const freshTabs = new Map(); // tabId -> time a background New Tab was created
-
-function noteNewTab(tab) {
-  const url = tab.pendingUrl || tab.url || "";
-  if (!tab.active && url.startsWith("chrome://newtab")) freshTabs.set(tab.id, Date.now());
-  for (const [id, t] of freshTabs) if (Date.now() - t > FRESH_MS) freshTabs.delete(id);
-}
-
-// Remember the group as Claude's if this tab is such a New Tab and is alone in the group.
-async function noteGrouped(tabId, groupId) {
-  const t = freshTabs.get(tabId);
-  freshTabs.delete(tabId);
-  if (groupId == null || groupId < 0 || t == null || Date.now() - t > FRESH_MS) return;
-  if ((await chrome.tabs.query({ groupId })).length !== 1) return;
-  await serial(async () => {
-    const { claudeGroups = [] } = await chrome.storage.session.get("claudeGroups");
-    if (!claudeGroups.includes(groupId)) claudeGroups.push(groupId);
-    await chrome.storage.session.set({ claudeGroups });
-  });
-}
-
-function forgetGroup(groupId) {
-  return serial(async () => {
-    const { claudeGroups = [], assigned = {} } =
-      await chrome.storage.session.get(["claudeGroups", "assigned"]);
-    delete assigned[groupId];
-    await chrome.storage.session.set({ assigned, claudeGroups: claudeGroups.filter((g) => g !== groupId) });
-  });
-}
-
 // { groupId: windowId } for groups a chat sent to a numbered window.
 function setAssigned(groupId, windowId) {
   return serial(async () => {
@@ -108,15 +74,13 @@ async function refreshBadges() {
 
 // Where a group belongs: the window its chat asked for, else the anchor if it is Claude's.
 async function targetFor(group) {
-  const { assigned = {}, claudeGroups = [] } =
-    await chrome.storage.session.get(["assigned", "claudeGroups"]);
+  const { assigned = {} } = await chrome.storage.session.get("assigned");
   const win = assigned[group.id];
   if (win != null) {
     try { await chrome.windows.get(win); return win; }
     catch { await setAssigned(group.id, null); } // that window closed
   }
-  const claudes = claudeGroups.includes(group.id) || CLAUDE_GROUP.test((group.title || "").trim());
-  return claudes ? getAnchor() : null;
+  return CLAUDE_GROUP.test((group.title || "").trim()) ? getAnchor() : null;
 }
 
 async function pullGroup(groupId) {
@@ -160,14 +124,14 @@ chrome.action.onClicked.addListener(async (tab) => {
 
 chrome.tabGroups.onCreated.addListener((g) => pullGroup(g.id));
 chrome.tabGroups.onUpdated.addListener((g) => pullGroup(g.id)); // title often set after create
-chrome.tabGroups.onRemoved.addListener((g) => forgetGroup(g.id));
+chrome.tabGroups.onRemoved.addListener((g) => setAssigned(g.id, null));
 chrome.tabs.onUpdated.addListener((id, info, tab) => {
-  if ("groupId" in info) noteGrouped(id, info.groupId).then(() => pullGroup(info.groupId));
+  if ("groupId" in info) pullGroup(info.groupId);
   if (info.status) refreshBadges(); // Chrome clears a tab's badge when it navigates
   const signal = info.url && SIGNAL.exec(info.url);
   if (signal) onSignal(tab, Number(signal[1]));
 });
-chrome.tabs.onCreated.addListener((tab) => { noteNewTab(tab); pullGroup(tab.groupId); refreshBadges(); });
+chrome.tabs.onCreated.addListener((tab) => { pullGroup(tab.groupId); refreshBadges(); });
 chrome.tabs.onAttached.addListener(refreshBadges);
 chrome.windows.onCreated.addListener(refreshBadges);
 chrome.windows.onRemoved.addListener(refreshBadges);
