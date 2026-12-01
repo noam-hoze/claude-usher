@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Anchor",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Keeps Claude in Chrome's tabs in the window you anchor, or sends each chat to a numbered window.",
   "permissions": ["tabs", "tabGroups", "storage"],
   "background": { "service_worker": "background.js" },

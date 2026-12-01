@@ -33,3 +33,25 @@ that window and changes the address to #in-window=2. If it shows #no-window=2 or
 The part of the address after `#` never leaves the browser.
 
 Window numbers are reassigned when Chrome restarts.
+
+## Known limitation: the group appears in the wrong window first
+
+Claude in Chrome (checked in version 1.0.109) has no way to choose the window. It always
+starts a chat's tab group as a background New Tab in the Chrome window you used last, and
+it accepts no setting or message that would change that. Claude Anchor can therefore only
+move the group after it has appeared.
+
+**Workaround, built into Claude Anchor.** A new group whose only tab is a background New
+Tab created a moment earlier is treated as Claude's and moved to the default window at
+once, without waiting for its title to gain a status emoji. What remains is a tab
+flickering in the tab strip of the window you used last. This needs a default window, so
+click the icon in one window first. A chat that asks for a numbered window goes to the
+default window first and then on to its number.
+
+**Workaround by hand.** Click in the window you want before starting the chat. The group
+is created there and nothing has to move.
+
+**Proper fix: a feature request to Anthropic (to do).** Claude in Chrome should let the
+chat or the user choose the target window when the tab group is created. That request
+has not been filed yet. Once it exists, the workaround above and the `#window=N` page
+address are no longer needed.
