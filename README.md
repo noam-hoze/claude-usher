@@ -13,17 +13,22 @@ window 3. A chat you give no number to is left wherever Claude in Chrome opened 
 click "Load unpacked" and choose the `extension` folder of this repo. A welcome page
 opens with the next step; clicking the extension's icon opens it again.
 
-**2. Teach Claude, once.**
+**2. Teach Claude, once.** The skill is one file,
+[`SKILL.md`](plugin/skills/chrome-window/SKILL.md).
 
-- Claude Code: run these two commands in a session.
+- The Claude app (chats, projects and the Code tab): download the skill with the button
+  on the welcome page, or from the link above. In Claude, open **Plugins**, choose
+  **Upload a plugin** and add the file.
+
+- Claude Code in a terminal: run these two commands in a session.
 
   ```
   /plugin marketplace add noam-hoze/claude-usher
   /plugin install usher@claude-usher
   ```
 
-- Any other Claude chat: paste the instruction from the welcome page into the chat, or
-  into your personal instructions to make it permanent.
+- Without installing anything: paste the instruction from the welcome page into a chat.
+  It lasts for that chat only.
 
 **3. Use it.** Say "use window 2" in a chat.
 
@@ -58,7 +63,8 @@ has not been filed yet. Once it exists, the `#window=N` page address is no longe
 ## Repo layout
 
 - `extension/` is the Chrome extension.
-- `plugin/` is the Claude Code plugin that holds the skill.
+- `plugin/` is the Claude Code plugin. The skill itself is
+  `plugin/skills/chrome-window/SKILL.md`.
 
 ## License
 
