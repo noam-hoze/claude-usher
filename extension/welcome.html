@@ -15,40 +15,27 @@
   </header>
 
   <h1 id="window">Your Chrome windows are numbered</h1>
-  <p class="lede">Every Chrome window shows its number on the Claude Usher icon. Tell a
-    Claude chat which window to work in, and its tabs move there and stay there.</p>
+  <p class="lede">Every Chrome window shows its number on the Claude Usher icon. Click the
+    icon to change the number or give the window a name. Tell a Claude chat which window
+    to work in, and its tabs move there and stay there.</p>
 
   <h2>Teach Claude, once</h2>
 
   <section>
-    <h3>The Claude app: chats, projects and the Code tab</h3>
     <p>Download the skill, then in Claude open <b>Plugins</b>, choose <b>Upload a
-      plugin</b> and add the file. After that, say <q>use window 2</q> in any chat.</p>
+      plugin</b> and add the file. After that, say <q>use window 2</q> or
+      <q>use the work window</q> in any chat.</p>
     <button id="download">Download the skill</button>
-  </section>
-
-  <section>
-    <h3>Claude Code in a terminal</h3>
-    <p>Run these two commands in a session.</p>
-    <div class="copy"><code id="cmd1">/plugin marketplace add noam-hoze/claude-usher</code>
-      <button data-copy="cmd1">Copy</button></div>
-    <div class="copy"><code id="cmd2">/plugin install usher@claude-usher</code>
-      <button data-copy="cmd2">Copy</button></div>
-  </section>
-
-  <section>
-    <h3>Without installing anything</h3>
-    <p>Paste this into a chat. It lasts for that chat only.</p>
-    <div class="copy"><code id="note">When I tell you to use a numbered Chrome window (for example "use window 2"), open https://claude.ai/new#window=2, with my number, in a tab of your Claude in Chrome tab group. The Claude Usher extension then moves your tab group to that window and changes the end of the address to #in-window=2. If it ends in #no-window or #move-failed, or doesn't change, tell me.</code>
-      <button data-copy="note">Copy</button></div>
   </section>
 
   <h2>Good to know</h2>
   <ul>
     <li>One chat works in one window. Use separate chats for separate windows.</li>
-    <li>A chat you give no number to stays wherever Claude in Chrome opened it.</li>
+    <li>A chat you give no window to stays wherever Claude in Chrome opened it.</li>
+    <li>The icon shows the first four characters of a name, so short names work best.</li>
     <li>The tabs appear in the window you used last for a moment before they move.</li>
-    <li>Numbers are handed out again when Chrome restarts.</li>
+    <li>Names and numbers last until you quit Chrome. After a restart the windows are
+      numbered again.</li>
   </ul>
 </main>
 <script src="welcome.js"></script>

@@ -1,0 +1,9 @@
+/* Colours and the page font come from welcome.css. */
+form { width: 17rem; padding: 1rem; font-size: .9rem; }
+label { font-weight: 600; }
+input { display: block; width: 100%; margin: .5rem 0; padding: .45rem .6rem; font: inherit;
+        font-size: 1.1rem; color: var(--text); background: var(--card);
+        border: 1px solid var(--line); border-radius: 8px; }
+input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+p { margin: 0 0 .75rem; color: var(--muted); }
+a { display: block; text-align: right; color: var(--accent); }

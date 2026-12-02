@@ -1,7 +1,7 @@
 {
   "name": "usher",
-  "version": "1.0.0",
-  "description": "Send a chat's Claude in Chrome tabs to a numbered Chrome window. Needs the Claude Usher Chrome extension.",
+  "version": "2.0.0",
+  "description": "Send a chat's Claude in Chrome tabs to the Chrome window you name, by number or by name. Needs the Claude Usher Chrome extension.",
   "homepage": "https://github.com/noam-hoze/claude-usher",
   "license": "MIT",
   "author": {

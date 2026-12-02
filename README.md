@@ -3,48 +3,51 @@
 A Chrome extension that lets you tell each Claude in Chrome chat which Chrome window to
 work in.
 
-Every Chrome window gets a number, shown on the extension's icon. Say "use window 2" in
-a chat and that chat's tab group moves to window 2 and stays there. Another chat can use
-window 3. A chat you give no number to is left wherever Claude in Chrome opened it.
+Every Chrome window gets a number, shown on the extension's icon. Click the icon to
+change the number or give the window a name. Say "use window 2" or "use the work window"
+in a chat and that chat's tab group moves there and stays there. Another chat can use
+another window. A chat you give no window to is left wherever Claude in Chrome opened it.
 
 ## Install
 
 **1. Add the extension to Chrome.** Open `chrome://extensions`, turn on Developer mode,
 click "Load unpacked" and choose the `extension` folder of this repo. A welcome page
-opens with the next step; clicking the extension's icon opens it again.
+opens with the next step; the "Setup guide" link under the extension's icon opens it
+again.
 
 **2. Teach Claude, once.** The skill is one file,
-[`SKILL.md`](plugin/skills/chrome-window/SKILL.md).
+[`SKILL.md`](plugin/skills/claude-usher/SKILL.md). Download it with the button on the
+welcome page, or from the link above. In Claude, open **Plugins**, choose **Upload a
+plugin** and add the file.
 
-- The Claude app (chats, projects and the Code tab): download the skill with the button
-  on the welcome page, or from the link above. In Claude, open **Plugins**, choose
-  **Upload a plugin** and add the file.
+**3. Use it.** Say "use window 2" or "use the work window" in a chat.
 
-- Claude Code in a terminal: run these two commands in a session.
+## Numbers and names
 
-  ```
-  /plugin marketplace add noam-hoze/claude-usher
-  /plugin install usher@claude-usher
-  ```
+Click the extension's icon and type a number or a name for that window, then press
+Enter. Leave the field empty to get an automatic number back.
 
-- Without installing anything: paste the instruction from the welcome page into a chat.
-  It lasts for that chat only.
-
-**3. Use it.** Say "use window 2" in a chat.
+- If another window already has that number or name, you are asked first. If you take
+  it, the other window gets an automatic number.
+- Names can be in any language, up to 20 characters. Upper and lower case don't matter.
+- The icon has room for four characters, so "research" shows as "rese".
+- A chat's tabs stay in their window when you rename it.
+- Names and numbers last until you quit Chrome. Chrome gives every window a new identity
+  when it starts, so the extension can't tell which window was which. After a restart
+  the windows are numbered 1, 2, 3 again.
 
 ## How it works
 
 Claude can't talk to the extension directly. The only thing a chat can do that the
 extension can see is open a web address, so the chat opens
-`https://claude.ai/new#window=2` in one of its tabs. The extension sees that address,
-moves the tab's group to window 2, and rewrites the end of the address to `#in-window=2`
-(or `#no-window=2`, `#move-failed=2`) so the chat can read the result. The part after
-`#` never leaves the browser.
+`https://claude.ai/new#window=2` (or `#window=work`) in one of its tabs. The extension
+sees that address, moves the tab's group to that window, and rewrites the end of the
+address to `#in-window=2` (or `#move-failed=2`) so the chat can read the result. When no
+window matches, the answer lists the ones that exist, `#no-window=wrok&windows=1,work`,
+so Claude can pick the one you meant. The part after `#` never leaves the browser.
 
 One chat works in one window: Chrome keeps a tab group in a single window, and Claude in
 Chrome only lets a chat use tabs in its own group. Separate windows take separate chats.
-
-Window numbers are handed out again when Chrome restarts.
 
 ## Known limitation: the group appears in the wrong window first
 
@@ -58,13 +61,13 @@ created there and nothing has to move.
 
 **Proper fix: a feature request to Anthropic (to do).** Claude in Chrome should let the
 chat or the user choose the target window when the tab group is created. That request
-has not been filed yet. Once it exists, the `#window=N` page address is no longer needed.
+has not been filed yet. Once it exists, the `#window=...` page address is no longer needed.
 
 ## Repo layout
 
 - `extension/` is the Chrome extension.
 - `plugin/` is the Claude Code plugin. The skill itself is
-  `plugin/skills/chrome-window/SKILL.md`.
+  `plugin/skills/claude-usher/SKILL.md`.
 
 ## License
 

@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Claude Usher",
-  "version": "2.3",
-  "description": "Numbers your Chrome windows so you can tell each Claude in Chrome chat which window to work in.",
+  "version": "2.4.0",
+  "description": "Numbers your Chrome windows, and lets you name them, so you can tell each Claude in Chrome chat which window to work in.",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "permissions": ["tabs", "tabGroups", "storage"],
   "background": { "service_worker": "background.js" },
   "action": {
     "default_title": "Claude Usher",
+    "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
   }
 }

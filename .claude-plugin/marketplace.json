@@ -6,7 +6,7 @@
     {
       "name": "usher",
       "source": "./plugin",
-      "description": "Send a chat's Claude in Chrome tabs to a numbered Chrome window."
+      "description": "Send a chat's Claude in Chrome tabs to the Chrome window you name, by number or by name."
     }
   ]
 }
