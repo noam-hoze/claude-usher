@@ -1,5 +1,5 @@
 // Download button: the skill is fetched from the repo, so it is always the current one.
-const SKILL = "noam-hoze/claude-usher/main/plugin/skills/claude-usher/SKILL.md";
+const SKILL = "noam-hoze/claude-usher/main/plugin/skills/usher/SKILL.md";
 document.getElementById("download").addEventListener("click", async () => {
   try {
     const response = await fetch(`https://raw.githubusercontent.com/${SKILL}`);

@@ -16,7 +16,7 @@ opens with the next step; the "Setup guide" link under the extension's icon open
 again.
 
 **2. Teach Claude, once.** The skill is one file,
-[`SKILL.md`](plugin/skills/claude-usher/SKILL.md). Download it with the button on the
+[`SKILL.md`](plugin/skills/usher/SKILL.md). Download it with the button on the
 welcome page, or from the link above. In Claude, open **Plugins**, choose **Upload a
 plugin** and add the file.
 
@@ -67,7 +67,7 @@ has not been filed yet. Once it exists, the `#window=...` page address is no lon
 
 - `extension/` is the Chrome extension.
 - `plugin/` is the Claude Code plugin. The skill itself is
-  `plugin/skills/claude-usher/SKILL.md`.
+  `plugin/skills/usher/SKILL.md`.
 
 ## License
 

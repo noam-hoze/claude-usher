@@ -1,5 +1,5 @@
 ---
-name: claude-usher
+name: usher
 description: Send this chat's Claude in Chrome tabs to the Chrome window the user names, by its number or by the name they gave it. Use when the user says, for example, "use window 2", "open in 3", "use the work window", "open in research" or "move your tabs to personal". Needs the Claude Usher Chrome extension.
 ---
 
