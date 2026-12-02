@@ -37,7 +37,9 @@ function getLabels() {
       used.add(String(n));
       next[w.id] = String(n);
     }
-    await chrome.storage.session.set({ labels: next });
+    if (JSON.stringify(next) !== JSON.stringify(labels)) {
+      await chrome.storage.session.set({ labels: next });
+    }
     return next;
   });
 }
@@ -71,9 +73,10 @@ function setAssigned(groupId, windowId) {
   });
 }
 
-async function refreshBadges() {
+// Show each window's label on the icon, in one tab or, given none, in every tab.
+async function refreshBadges(only) {
   const labels = await getLabels();
-  for (const tab of await chrome.tabs.query({})) {
+  for (const tab of only ? [only] : await chrome.tabs.query({})) {
     const label = labels[tab.windowId];
     if (label == null) continue; // popup / app window
     const text = [...label].slice(0, 4).join(""); // all a badge has room for
@@ -135,15 +138,16 @@ chrome.tabGroups.onUpdated.addListener((g) => pullGroup(g.id));
 chrome.tabGroups.onRemoved.addListener((g) => setAssigned(g.id, null));
 chrome.tabs.onUpdated.addListener((id, info, tab) => {
   if ("groupId" in info) pullGroup(info.groupId);
-  if (info.status) refreshBadges(); // Chrome clears a tab's badge when it navigates
+  if (info.status) refreshBadges(tab); // Chrome clears a tab's badge when it navigates
   const signal = info.url && SIGNAL.exec(info.url);
   if (signal) onSignal(tab, signal[1]);
 });
-chrome.tabs.onCreated.addListener(refreshBadges);
-chrome.tabs.onAttached.addListener(refreshBadges);
-chrome.windows.onCreated.addListener(refreshBadges);
-chrome.windows.onRemoved.addListener(refreshBadges);
-chrome.runtime.onStartup.addListener(refreshBadges);
+chrome.tabs.onCreated.addListener((tab) => refreshBadges(tab));
+chrome.tabs.onAttached.addListener((id, { newWindowId }) =>
+  refreshBadges({ id, windowId: newWindowId }));
+chrome.windows.onCreated.addListener(() => refreshBadges());
+chrome.windows.onRemoved.addListener(() => refreshBadges());
+chrome.runtime.onStartup.addListener(() => refreshBadges());
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   refreshBadges();
   if (reason === "install") chrome.tabs.create({ url: "welcome.html" });

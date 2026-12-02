@@ -26,8 +26,8 @@ a page address; there is no other channel to the extension.
    - `#no-window=LABEL&windows=1,research,work`: no window has that label. The list is
      the labels that exist, percent-encoded. If one of them is clearly what the user
      meant (a typo, a plural, a longer or shorter form), open the address again with
-     that label and tell the user which window you used. If not, tell the user which windows there are
-     and ask.
+     that label and tell the user which window you used. If not, tell the user which
+     windows there are and ask.
    - `#move-failed=LABEL`: Chrome refused the move, usually because a tab was being
      dragged. Open the address once more; if it fails again, tell the user.
    - `#not-in-a-group=LABEL`: the tab is not in your tab group. Open the address in a
