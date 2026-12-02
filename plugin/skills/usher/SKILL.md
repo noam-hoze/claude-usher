@@ -1,6 +1,6 @@
 ---
 name: usher
-description: Send this chat's Claude in Chrome tabs to the Chrome window the user names, by its number or by the name they gave it. Use when the user says, for example, "use window 2", "open in 3", "use the work window" or "move your tabs to personal". Also use when a request to open or do something in the browser ends with "in NAME" or "on NAME" and NAME could be a window's name, for example "open bing in finance" or "check my mail in work". Needs Claude in Chrome and the Claude Usher Chrome extension.
+description: Set which Chrome window this chat's Claude in Chrome tabs open in, by the window's number or the name the user gave it. Use when the user says "set chrome to finance", "set chrome to 2", "chrome: work", "use window 2", "use the work window" or "move your tabs to personal". Needs Claude in Chrome and the Claude Usher Chrome extension.
 ---
 
 # Working in the Chrome window the user names
@@ -13,10 +13,8 @@ a page address; there is no other channel to the extension.
 ## Steps
 
 1. Take the window's label from the user's request: the number, or the name without
-   words like "the" and "window" ("the work window" is `work`). Upper and lower case
-   don't matter.
-   In "open bing in finance", `finance` is the window and "open bing" is the task. If
-   you are not sure the word is a window, try it: the answer in step 3 tells you.
+   words like "the" and "window". "Set chrome to finance" is `finance`; "the work
+   window" is `work`. Upper and lower case don't matter.
 2. Open `https://claude.ai/new#window=LABEL` in a tab of your Claude in Chrome tab group,
    with the label percent-encoded (a space is `%20`). Use a new tab if your current tab
    holds a page you still need, because opening the address replaces the page in that
@@ -28,9 +26,7 @@ a page address; there is no other channel to the extension.
    - `#no-window=LABEL&windows=1,research,work`: no window has that label. The list is
      the labels that exist, percent-encoded. If one of them is clearly what the user
      meant (a typo, a plural, a longer or shorter form), open the address again with
-     that label and tell the user which window you used. If you were only guessing
-     that the word was a window and nothing in the list is close, it wasn't one: carry
-     on with the request as written. Otherwise tell the user which windows there are
+     that label and tell the user which window you used. If not, tell the user which windows there are
      and ask.
    - `#move-failed=LABEL`: Chrome refused the move, usually because a tab was being
      dragged. Open the address once more; if it fails again, tell the user.
@@ -48,9 +44,10 @@ a page address; there is no other channel to the extension.
   window the user named.
 - Your whole tab group moves, not one tab. One chat works in one window; you cannot keep
   tabs in two windows. If the user wants two windows used at once, that takes two chats.
-- The placement sticks: the extension keeps your group in that window until you ask for
-  another one, even if the user renames the window. Do this once per chat, not before
-  every action.
+- The placement sticks: after "set chrome to finance", every tab you open in this chat
+  lands in that window, until the user sets another one, even if they rename the
+  window. Do this once per chat, not before every action, and use Claude in Chrome for
+  the browser work that follows.
 - The label only reaches the extension. The part of an address after `#` is never sent
   to claude.ai.
 - Labels last until Chrome is closed. After a restart the windows are numbered again

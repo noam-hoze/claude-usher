@@ -4,8 +4,8 @@ A Chrome extension that lets you tell each Claude in Chrome chat which Chrome wi
 work in.
 
 Every Chrome window gets a number, shown on the extension's icon. Click the icon to
-change the number or give the window a name. Say "use window 2" or "use the work window"
-in a chat and that chat's tab group moves there and stays there. Another chat can use
+change the number or give the window a name. Say "set chrome to 2" or "set chrome to work"
+in a chat and every tab that chat opens lands in that window. Another chat can use
 another window. A chat you give no window to is left wherever Claude in Chrome opened it.
 
 ## Install
@@ -20,7 +20,8 @@ again.
 welcome page, or from the link above. In Claude, open **Plugins**, choose **Upload a
 plugin** and add the file.
 
-**3. Use it.** Say "use window 2" or "use the work window" in a chat.
+**3. Use it.** Say "set chrome to 2" or "set chrome to work" in a chat. From then on,
+every tab that chat opens in Chrome lands in that window.
 
 ## Numbers and names
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Usher",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "Numbers your Chrome windows, and lets you name them, so you can tell each Claude in Chrome chat which window to work in.",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "permissions": ["tabs", "tabGroups", "storage"],
